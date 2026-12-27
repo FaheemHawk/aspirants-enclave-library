@@ -1,0 +1,419 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enclave Library</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Enclave Library">
+<meta name="theme-color" content="#0b1420">
+<meta name="claude:search" content="An admission register for Aspirants Enclave Library, a study hall. The owner adds aspirants with their details, cabin and monthly fee, searches them, marks fees paid and keeps a first-come, first-served waiting list for cabins.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#0b1420;--card:#122033;--ink:#eef3f8;--mute:#93a4b8;--line:#22344c;--acc:#2dd4bf;--on:#04201c;--due:#f8877a;--warn:#f5c265;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif}
+main{max-width:58rem;margin:auto;padding:.8rem .8rem 5.5rem}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{display:flex;gap:.7rem;align-items:center;margin-bottom:.8rem}
+.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:linear-gradient(140deg,#123f46,#122033);color:var(--acc);border:1px solid var(--line)}
+header div{flex:1;min-width:0}h1{font:800 1.12rem/1.2 'Playfair Display',Georgia,serif;color:#f2c96d;margin:0}
+header p,article p{margin:.15rem 0;color:var(--mute);font-size:.82rem}
+#stat:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:.35rem}
+h2{font-size:.95rem;margin:1.2rem 0 .5rem;scroll-margin-top:.8rem}
+input,select,textarea,button{font:inherit;color:inherit;background:#0e1a2a;border:1px solid var(--line);border-radius:8px;padding:.6rem;width:100%;min-height:44px}
+button{background:var(--acc);color:var(--on);border:0;font-weight:600;cursor:pointer}
+button:active{transform:scale(.96)}button:disabled{opacity:.5}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.q,.act button,header button,nav button{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+header button{width:44px;padding:0;display:grid;place-items:center}
+label{display:block;margin:.6rem 0 0;font-size:.85rem;color:var(--mute)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.stats div,.money,article,fieldset{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 18px #0004}
+.stats div{padding:.7rem;display:grid;grid-template-columns:auto 1fr;column-gap:.6rem;align-items:center;color:var(--c)}
+.stats b{font-size:1.55rem;color:var(--ink)}.stats span{grid-column:1/-1;color:var(--mute);font-size:.8rem}
+.money{margin-top:.55rem;padding:.8rem 1rem;background:linear-gradient(120deg,#2a2230,#122033)}
+.money b{display:block;font-size:1.8rem;color:var(--warn)}
+.act{display:grid;grid-template-columns:repeat(6,1fr);gap:.45rem}
+.act button{grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;font-size:.75rem;padding:.55rem .2rem}
+.act button:nth-child(n+4){grid-column:span 3}.act svg{color:var(--acc)}
+article{border-left:3px solid var(--acc);padding:.8rem;margin:.55rem 0;overflow-wrap:anywhere}article.due{border-left-color:var(--due)}
+a{color:var(--acc)}summary{padding:.5rem 0;color:var(--mute)}
+.row{display:flex;gap:.5rem;margin-top:.55rem}.ok{color:#6ee7a0}.no{color:var(--due)}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.75rem;color:var(--mute);margin:.5rem 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:.3rem}
+#map{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+#map button{padding:0;font-size:.85rem;background:#f2d566;color:#14282c;border:2px solid transparent}
+#map button.taken{background:#9fdc9a}#map button.slot{background:#a9d3ef}
+#map button.held{border:3px solid #2f6bff}
+#map button.owes{background-image:linear-gradient(225deg,#d32f2f 11px,transparent 11px)}
+#map button.sel{outline:3px solid #fff;outline-offset:1px}
+#alerts{max-height:55vh;overflow:auto}
+fieldset{margin:1rem 0 0;padding:0 .8rem .8rem;min-width:0}legend{color:var(--acc);font-weight:600;padding:0 .3rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 .6rem}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(5,1fr);background:#0e1a2a;border-top:1px solid var(--line);padding:.3rem .3rem calc(.3rem + env(safe-area-inset-bottom,0px))}
+nav button{display:flex;flex-direction:column;align-items:center;border:0;background:none;font-size:.68rem;padding:.2rem}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.act,.act button,.act button:nth-child(n+4){grid-column:auto}.act{grid-template-columns:repeat(5,1fr)}}
+</style>
+<main>
+<header><span class="logo"><svg aria-hidden="true"><path d="M4 5a3 3 0 0 1 3-2h13v15H7a3 3 0 0 0-3 3zM4 21V5"/></svg></span><div><h1>Aspirants Enclave Library</h1><p>Dashboard · <span id="now"></span></p><p id="stat" role="status">Loading your register…</p></div><button type="button" id="gear" aria-label="Backup and export"><svg aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg></button></header>
+<div id="home">
+<article id="ask" hidden><strong id="askt" role="status"></strong><div class="row"><button id="yes">Yes, create PDF</button><button class="q" id="no">No</button></div></article>
+<div class="stats"><div style="--c:#2dd4bf"><svg aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M3 20c0-4 3-6 6-6s6 2 6 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14c2 1 3 3 3 6"/></svg><b id="s1">–</b><span>Active aspirants</span></div><div style="--c:#7cb8f0"><svg aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2"/></svg><b id="s2">–</b><span>Waiting list</span></div><div style="--c:#f8877a"><svg aria-hidden="true"><path d="M7 4h11M7 9h11M7 4h3c6 0 6 10 0 10H7l8 7"/></svg><b id="s3">–</b><span>Unpaid fees</span></div><div style="--c:#f5c265"><svg aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"/></svg><b id="s4">–</b><span>Expiring soon</span></div></div>
+<div class="money"><span>Total outstanding fees</span><b id="owed">–</b></div>
+<h2>Quick actions</h2>
+<div class="act"><button id="add" disabled><svg aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add aspirant</button><button type="button" id="wl"><svg aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2"/></svg><span id="wlt">Waiting list</span></button><button type="button" id="bell"><svg aria-hidden="true"><path d="M7 4h11M7 9h11M7 4h3c6 0 6 10 0 10H7l8 7"/></svg><span id="bellt">Fee reminders</span></button><button type="button" id="manage"><svg aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M3 20c0-4 3-6 6-6s6 2 6 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14c2 1 3 3 3 6"/></svg>Manage aspirants</button><button type="button" id="vac"><svg aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Vacant cabins</button></div>
+<article id="alerts" hidden></article>
+<h2 id="cab">Cabins</h2>
+<div class="row"><input id="cq" type="number" placeholder="Cabin no." aria-label="Find cabin"><select id="cf" aria-label="Filter cabins"><option value="">All cabins</option><option value="vac">Vacant</option><option value="taken">Occupied</option><option value="owes">Unpaid dues</option><option value="slot">Waiting slots</option></select></div>
+<div class="legend"><span><i style="background:#f2d566"></i>Vacant</span><span><i style="background:#9fdc9a"></i>Occupied</span><span><i style="background:#a9d3ef"></i>Waiting slot</span><span><i style="border:2px solid #2f6bff"></i>Assigned in queue</span><span><i style="background:#d32f2f"></i>Red corner: dues</span></div>
+<div id="map"></div>
+<p id="free" role="status" class="legend"></p>
+<h2 id="wait">Waiting list</h2>
+<article id="next"></article>
+<h2>Expiring within 5 days</h2>
+<article id="exp"></article>
+<h2 id="people">Aspirants</h2>
+<div class="row"><input id="find" placeholder="Search by name or cabin number" aria-label="Search"></div>
+<div class="row"><select id="view" aria-label="Show aspirants"><option value="Active">Active aspirants</option><option value="Waiting">Waiting list</option><option value="Withdrawn">Withdrawn</option><option value="All">Everyone</option></select></div>
+<div id="list"></div>
+<fieldset><legend id="set">Export and backup</legend>
+<div class="row"><button id="xl">Excel</button><button id="pdf">PDF registration cards</button></div>
+<div class="row"><button class="q" id="bk">Download backup (readable PDF)</button></div>
+<div class="row"><button class="q" id="bkr">Download restore file</button></div>
+<label>Restore from a backup file (matching records are overwritten, others are kept)<input type="file" id="rs" accept=".json"></label>
+</fieldset>
+<nav aria-label="Main"><button type="button" data-go="top"><svg aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</button><button type="button" data-go="cab"><svg aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Cabins</button><button type="button" data-go="add"><svg aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button><button type="button" data-go="wait"><svg aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2"/></svg>Waiting</button><button type="button" data-go="bell"><svg aria-hidden="true"><path d="M7 4h11M7 9h11M7 4h3c6 0 6 10 0 10H7l8 7"/></svg>Fees</button></nav>
+</div>
+<form id="f" hidden>
+<fieldset><legend>Aspirant</legend>
+<label>Full name<input name="name" autocomplete="off" required></label>
+<label>Parentage (father’s / mother’s name)<input name="parent" required></label>
+<label>Sex<select name="sex" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+</fieldset>
+<fieldset><legend>Contact</legend>
+<label>Mobile number<input type="tel" name="mobile"></label>
+<label>Address<textarea name="address" rows="3" required></textarea></label>
+</fieldset>
+<fieldset><legend>Admission and cabin</legend>
+<label>Preparing for<select id="ex"><option value="">Select</option><option>UPSC</option><option>JKPSC</option><option>NEET</option><option>JEE</option><option>IIT</option><option>NORCET</option><option>BOPEE</option><option>JKBOSE</option><option>Others</option></select></label>
+<input name="exam" placeholder="Type the exam name" aria-label="Other exam name" hidden>
+<label>Date of admission<input type="date" name="date" required></label>
+<label>Status<select name="state" id="st"><option value="Yes">Active</option><option value="Wait">Waiting</option><option value="No">Withdrawn</option></select></label>
+<label>Cabin number<input type="number" name="cabin" min="1" max="59"></label>
+<label>Aadhaar photocopy submitted for verification?<select name="aadhaar" required><option value="">Select</option><option>Yes</option><option>No</option></select></label>
+</fieldset>
+<fieldset><legend>Fee details</legend>
+<label>Monthly charge (₹)<input type="number" name="fee" min="0" required></label>
+<label hidden>Billing starts<input type="date" name="since"></label>
+<label>Expiry date (30-day cycle, automatic)<input type="date" id="upto" readonly></label>
+<label>Payment status<select id="status"><option>Unpaid</option><option>Paid</option></select></label>
+<label>Amount paid now (₹)<input type="number" name="paid" min="0"></label>
+</fieldset>
+<div class="row"><button type="button" class="q" id="cancel">Cancel</button><button id="save">Save aspirant</button></div>
+</form>
+</main>
+<script>
+const $=i=>document.getElementById(i),f=$('f');
+let col,all=[],edit=null,arm=null,pick=0,bellOpen=false;
+const waiting=a=>a.active==='Wait';
+const queue=()=>all.filter(waiting).sort((a,b)=>a.queued-b.queued);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const plus=(s,n)=>new Date(Date.parse(s)+n*864e5).toISOString().slice(0,10);
+const base=a=>a.since?a:{...a,since:a.from||a.date,payments:a.from?[{on:a.from,amt:+a.fee}]:[]};
+const norm=a=>{const n=base(a);return +n.open?n:{...n,since:n.date}};
+const rate=(a,d)=>{let r=a.rates?a.rates[0][1]:+a.fee;for(const [on,v] of a.rates||[])if(on<=d)r=v;return +r};
+function calc(a){
+  a=norm(a);const end=waiting(a)||a.never?'':a.active==='No'?a.exit:today(),paid=(a.payments||[]).reduce((t,p)=>t+ +p.amt,0);
+  let billed=+a.open||0,total=billed,ended=0;
+  for(let k=0,d=a.since;d<=end&&k<1200;d=plus(a.since,30*++k)){const r=rate(a,d);total+=r;if(a.active==='No'||plus(d,10)<=end){billed+=r;ended++}}
+  let money=paid-(+a.open||0),k=0;
+  while(k<1200){const r=rate(a,plus(a.since,30*k));if(r<=0||money<r)break;money-=r;k++}
+  const till=k?plus(a.since,30*k-1):'',free=rate(a,today())<=0;
+  const left=free?999:till?Math.round((Date.parse(till)-Date.parse(today()))/864e5):-1;
+  const bal=paid<billed?billed-paid:paid>total?total-paid:0;
+  return {a,paid,billed,bal,till,left,cycles:Math.max(0,ended-k),by:plus(a.since,30*k+9)};
+}
+const money=n=>n<0?'Advance ₹'+-n:'₹'+n;
+const nice=s=>s.split('-').reverse().join('-');
+function el(t,x,c){const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e}
+function fail(){$('stat').textContent='That did not save. Check your connection and try again.'}
+function show(form){f.hidden=!form;$('home').hidden=form;scrollTo(0,0)}
+function draw(){
+  const q=$('find').value.toLowerCase(),L=$('list');L.textContent='';
+  const Q=queue(),gonec=all.filter(a=>a.active==='No').length,act=all.filter(a=>a.active!=='No'&&!waiting(a)),due=act.filter(a=>calc(a).bal>0).length,soon=act.filter(a=>{const n=calc(a).left;return n>=0&&n<=5}).length,owed=all.reduce((t,a)=>t+Math.max(0,calc(a).bal),0);
+  $('stat').textContent='Records loaded';$('s1').textContent=act.length;$('s2').textContent=Q.length;$('s4').textContent=soon;$('owed').textContent='₹'+owed.toLocaleString('en-IN');
+  const X=$('exp');X.textContent='';const ex=act.filter(a=>{const n=calc(a).left;return n>=0&&n<=5});
+  if(!ex.length)X.append(el('p','None right now.'));
+  for(const a of ex)X.append(el('p',a.name+', cabin '+a.cabin+': valid till '+nice(calc(a).till)));
+  const taken=new Map(act.map(a=>[Number(a.cabin),a.name])),M=$('map');M.textContent='';
+  const A=$('alerts'),late=all.map(calc).filter(v=>v.bal>0);A.textContent='';A.hidden=!bellOpen;
+  $('bellt').textContent='Fee reminders ('+late.length+')';$('s3').textContent=late.length;
+  $('wlt').textContent='Waiting list ('+Q.length+')';
+  $('wl').onclick=()=>{const v=$('view');v.value=v.value==='Waiting'?'Active':'Waiting';$('find').value='';draw();
+    if(v.value==='Waiting'){if(!Q.length)$('list').append(el('p','No one is waiting.'));$('list').scrollIntoView()}};
+  $('bell').onclick=()=>{bellOpen=!bellOpen;draw();if(bellOpen)$('alerts').scrollIntoView()};
+  A.append(el('strong',late.length?'Unpaid after 10 days: '+late.length:'No unpaid fees right now.'));
+  for(const v of late){
+    const a=v.a,p=el('p',a.name+(a.cabin?', cabin '+a.cabin:'')+', ₹'+v.bal+' due. ');
+    let m=String(a.mobile||'').replace(/\D/g,'').replace(/^0/,'');if(m.length===10)m='91'+m;
+    if(m.length>10){const l=el('a','Send WhatsApp reminder');l.target='_blank';l.rel='noopener';
+      l.href='https://wa.me/'+m+'?text='+encodeURIComponent('Dear '+a.name+', your fee of ₹'+v.bal+' at Aspirants Enclave Library is unpaid. Kindly pay at the earliest. Thank you.');p.append(l)}
+    else p.append('No valid mobile number saved.');
+    A.append(p)}
+  const owing=new Set(act.filter(a=>calc(a).bal>0).map(a=>Number(a.cabin)));
+  let used=0;
+  for(let n=1;n<=110;n++){
+    if(n>59){
+      const w=Q[n-60],b=el('button',String(n),w?'slot held':'slot');b.type='button';
+      const debt=w&&calc(w).bal>0;if(debt)b.classList.add('owes');
+      b.setAttribute('aria-label','Waiting slot '+n+(w?', '+w.name:', empty')+(debt?', unpaid dues':''));
+      b.onclick=()=>{if(!w){$('add').onclick();$('st').value='Wait';$('st').onchange();return}$('view').value='Waiting';$('find').value=n;draw();$('list').scrollIntoView()};
+      M.append(b);continue}
+    const busy=taken.has(n),b=el('button',String(n),busy?'taken':'');b.type='button';if(busy)used++;
+    b.setAttribute('aria-label','Cabin '+n+(busy?', occupied by '+taken.get(n):', vacant')+(owing.has(n)?', unpaid dues':''));
+    if(owing.has(n))b.classList.add('owes');
+    b.onclick=()=>{
+      if(!busy){if(Q.length){pick=n;arm=null;draw();$('next').scrollIntoView();return}$('add').onclick();f.cabin.value=n;return}
+      $('view').value='Active';$('find').value=n;draw();$('list').scrollIntoView()};
+    M.append(b)}
+  const over=act.filter(a=>Number(a.cabin)>59);
+  $('free').textContent='Cabins 1–59: '+(59-used)+' vacant (yellow), '+used+' occupied (light green). Slots 60–110: '+Q.length+' waiting (light blue). Red corner: unpaid dues.'+(over.length?' Please tap Edit and give a cabin from 1 to 59 to: '+over.map(a=>a.name+' ('+a.cabin+')').join(', ')+'.':'');
+  const N=$('next'),free=[];N.textContent='';
+  for(let n=1;n<=59;n++)if(!taken.has(n))free.push(n);
+  if(!Q.length)N.append(el('p','No one is waiting.'));
+  if(Q.length){
+    const w=Q[0],x=free.includes(pick)?pick:free[0];
+    N.append(el('strong','#1 in queue: '+w.name+(w.mobile?', '+w.mobile:'')),el('p',x?'Cabin '+x+' is vacant.':'All cabins are occupied.'));
+    if(x){const b=el('button',arm==='n'?'Confirm: give cabin '+x+' to '+w.name:'Assign cabin '+x);b.type='button';
+      b.onclick=()=>{if(arm!=='n'){arm='n';draw();return}
+        arm=null;pick=0;const d={...norm(w),cabin:String(x),active:'Yes',date:today(),since:today()};delete d.rates;save(d)};
+      N.append(b)}
+    Q.slice(1,4).forEach((q,i)=>N.append(el('p','#'+(i+2)+' '+q.name+(q.mobile?', '+q.mobile:''))));
+  }
+  paint();
+  if(!all.length)L.append(el('p','No aspirants yet. Tap “Add aspirant” to register the first one.'));
+  all.filter(a=>$('view').value==='All'||(a.active==='No'?'Withdrawn':waiting(a)?'Waiting':'Active')===$('view').value).filter(a=>/^\d{1,4}$/.test(q.trim())?String(waiting(a)?60+Q.findIndex(w=>w.id===a.id):a.cabin)===q.trim():[a.name,a.cabin,a.mobile,a.exam,a.parent,a.address].join(' ').toLowerCase().includes(q.trim()))
+  .sort((a,b)=>waiting(a)&&waiting(b)?a.queued-b.queued:String(a.cabin).localeCompare(b.cabin,undefined,{numeric:true}))
+  .forEach(a=>{
+    const v=calc(a),n=v.left,c=el('article','',v.bal>0?'due':'');
+    const status=!v.till?'No full period paid yet':n===999?'No charge':(n<0?'Expired on '+nice(v.till):'Valid till '+nice(v.till)+(n?', '+n+' days left':', ends today'));
+    c.append(el('strong',(waiting(a)?'Waiting #'+(Q.findIndex(w=>w.id===a.id)+1)+' (slot '+(60+Q.findIndex(w=>w.id===a.id))+')':'Cabin '+a.cabin)+': '+a.name),
+      el('p',[a.sex,a.exam,a.mobile].filter(Boolean).join(', ')),
+      el('p','Parentage: '+a.parent),el('p','Address: '+a.address),
+      el('p',(waiting(a)?'Registered ':'Admitted ')+nice(a.date)+'. Aadhaar photocopy: '+(a.aadhaar==='Yes'?'submitted':'pending')),
+      el('p','Monthly charge: ₹'+a.fee));
+    if(waiting(a))c.append(el('p','Billing starts when a cabin is assigned. Paid so far ₹'+v.paid+(v.bal>0?', earlier dues ₹'+v.bal:'')));
+    else c.append(el('strong',(v.bal>0?'🔴 Fee status: Unpaid':n>=0?'🟢 Fee status: Paid':'🟡 Fee due by '+nice(v.by))+', balance: '+money(v.bal),v.bal>0?'no':n>=0?'ok':''),el('p',status+(v.bal>0&&v.cycles?'. Unpaid 30-day cycles: '+v.cycles:'')+'. Total billed ₹'+v.billed+', paid ₹'+v.paid));
+    const h=el('details');h.append(el('summary','Payment history ('+v.a.payments.length+')'));
+    v.a.payments.forEach(p=>h.append(el('p',nice(p.on)+': ₹'+p.amt)));c.append(h);
+    const gone=a.active==='No';
+    if(gone)c.className='';
+    const now=gone?'No':waiting(a)?'Wait':'Yes',lab=el('label',gone?'Status (withdrawn on '+nice(a.exit)+')':'Status'),sel=el('select');
+    for(const [val,t] of [['Yes','Active'],['Wait','Waiting'],['No','Withdrawn']]){const o=el('option',t);o.value=val;sel.append(o)}
+    sel.value=now;lab.append(sel);c.append(lab);
+    const r=el('div','','row');r.style.flexWrap='wrap';
+    const btn=(t,fn,cl)=>{const b=el('button',t,cl);b.onclick=fn;r.append(b)};
+    const amt=el('input');amt.type='number';amt.min=1;amt.value=v.bal>0?v.bal:rate(a,today());amt.setAttribute('aria-label','Payment amount');r.append(amt);
+    btn('Record payment',()=>{const x=+amt.value;if(!(x>0))return;save({...v.a,payments:[...v.a.payments,{on:today(),amt:x}]})});
+    if(v.a.payments.length)btn(arm==='u'+a.id?'Confirm undo':'Undo last payment',()=>{
+      if(arm!=='u'+a.id){arm='u'+a.id;draw();return}
+      arm=null;save({...v.a,payments:v.a.payments.slice(0,-1)})},'q');
+    if(!waiting(a))btn(gone?'Rejoin':arm==='w'+a.id?'Confirm withdrawal':'Mark withdrawn',()=>{
+      if(gone){
+        if(queue().length){save({...v.a,never:false,open:v.billed,since:today(),cabin:'',active:'Wait',queued:Date.now(),exit:''});return}
+        if(!a.cabin||Number(a.cabin)>59){$('stat').textContent='Tap Edit to give a cabin, then Rejoin.';scrollTo(0,0);return}
+        if(all.some(b=>b.id!==a.id&&b.active!=='No'&&String(b.cabin).toLowerCase()===String(a.cabin).toLowerCase())){$('stat').textContent='Cabin '+a.cabin+' is taken. Tap Edit to give a new cabin, then Rejoin.';scrollTo(0,0);return}
+        save({...v.a,never:false,open:v.billed,since:today(),active:'Yes',exit:''});return}
+      if(arm!=='w'+a.id){arm='w'+a.id;draw();return}
+      arm=null;save({...v.a,active:'No',exit:today()})},'q');
+    const openForm=()=>{edit=a;f.reset();f.paid.required=false;for(const e of f.elements)if(e.name)e.value=v.a[e.name]??'';$('st').value=a.active==='No'?'No':waiting(a)?'Wait':'Yes';$('st').onchange();sync(v);show(true)};
+    btn('Edit',openForm,'q');
+    sel.onchange=()=>{const st=sel.value;openForm();$('st').value=st;$('st').onchange();
+      if(st==='Yes'&&(!f.cabin.value||taken.has(Number(f.cabin.value))||Number(f.cabin.value)>59))f.cabin.value=free[0]||''};
+    btn(arm===a.id?'Confirm remove':'Remove',()=>{
+      if(arm!==a.id){arm=a.id;draw();return}
+      col.doc(a.id).delete().catch(fail)},'q');
+    c.append(r);L.append(c)});
+}
+let sel='';
+function paint(){const c=$('cf').value,q=$('cq').value;for(const b of $('map').children){const k=b.classList,n=b.textContent;
+  b.hidden=!!(q&&n!==q)||!!c&&!(c==='vac'?!k.contains('taken')&&!k.contains('slot'):k.contains(c));k.toggle('sel',n===sel)}}
+$('map').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=b.textContent;paint()}});
+$('cq').oninput=$('cf').onchange=paint;
+$('now').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const go=i=>$(i).scrollIntoView();
+$('gear').onclick=()=>go('set');$('manage').onclick=()=>go('people');
+$('vac').onclick=()=>{$('cf').value='vac';$('cq').value='';paint();go('cab')};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.go;
+  if(g==='top')scrollTo(0,0);else if(g==='add'||g==='bell'){if(g==='add'||!bellOpen)$(g).click();else go('alerts')}else go(g)};
+function save(a){const {id,...d}=a;col.doc(id).set(d).catch(fail)}
+$('find').oninput=$('view').onchange=draw;
+$('st').onchange=()=>{f.cabin.disabled=$('st').value==='Wait';if(f.cabin.disabled)f.cabin.value='';f.cabin.setCustomValidity('')};
+$('add').onclick=()=>{edit=null;f.reset();$('st').onchange();f.paid.required=false;f.date.value=f.since.value=today();sync();show(true)};
+$('cancel').onclick=()=>{show(false);draw()};
+$('ex').onchange=()=>{
+  const other=$('ex').value==='Others';f.exam.hidden=!other;f.exam.value=other?'':$('ex').value;if(other)f.exam.focus()};
+function sync(v){
+  const x=f.exam.value,listed=[...$('ex').options].some(o=>o.text===x&&x!=='Others');
+  $('ex').value=!x?'':listed?x:'Others';f.exam.hidden=!x||listed;
+  $('upto').value=v&&v.till?v.till:f.since.value?plus(f.since.value,29):'';
+  $('status').value=v&&v.left>=0?'Paid':'Unpaid';
+}
+f.since.onchange=()=>$('upto').value=f.since.value?plus(f.since.value,29):'';
+f.date.onchange=()=>{if(!edit||!+edit.open){f.since.value=f.date.value;f.since.onchange()}};
+$('status').onchange=()=>{f.paid.value=$('status').value==='Paid'?f.fee.value:'';f.paid.required=$('status').value==='Paid'};
+f.fee.oninput=()=>{if($('status').value==='Paid'&&!edit)f.paid.value=f.fee.value};
+f.onsubmit=async e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(f));
+  const id=edit?edit.id:'a'+Date.now();
+  const st=d.state;delete d.state;d.cabin=st==='Wait'?'':d.cabin||'';
+  const wait=st==='Wait',gone=st==='No',was=edit&&waiting(edit),wasGone=edit&&edit.active==='No',held=edit&&!was&&!wasGone,Q=queue();
+  const stop=m=>{f.cabin.setCustomValidity(m);f.reportValidity()};
+  if(gone&&!edit){$('st').setCustomValidity('Add a new aspirant as Active or Waiting');return $('st').reportValidity()}
+  if(st==='Yes'){
+    if(!d.cabin)return stop('Enter a cabin number, or set Status to Waiting');
+    if(all.some(a=>a.id!==id&&a.active!=='No'&&Number(a.cabin)===Number(d.cabin)))return stop('This cabin is already assigned');
+    if(Q.length&&!held&&Q[0].id!==id)return stop('Others are waiting. Choose Waiting and assign cabins in queue order')}
+  if(wait&&!was&&Q.length>=51)return stop('All waiting slots, 60 to 110, are full');
+  d.cabin=d.cabin?String(Number(d.cabin)):'';
+  const old=edit?norm(edit):{},pay=+d.paid||0;delete d.paid;
+  Object.assign(d,{payments:[...(old.payments||[]),...(pay>0?[{on:today(),amt:pay}]:[])],open:old.open||0});
+  if(old.rates||(edit&&+old.fee!==+d.fee))d.rates=[...(old.rates||[['0000-00-00',+old.fee]]),...(+old.fee!==+d.fee?[[today(),+d.fee]]:[])];
+  d.since=edit&&+edit.open?edit.since:d.date;
+  d.active=st;d.queued=wait?(was?edit.queued:Date.now()):old.queued||0;
+  d.exit=gone?(wasGone?edit.exit:today()):'';
+  d.never=gone&&(was||!!(edit&&edit.never));
+  if(st==='Yes'&&(was||wasGone)){if(wasGone)d.open=calc(edit).billed;d.date=d.since=today();delete d.rates}
+  if(wait&&(held||wasGone)){d.open=calc(edit).billed;d.since=today()}
+  $('save').disabled=true;
+  try{await col.doc(id).set(d);show(false);if(!edit)askPdf({...d,id})}catch(x){alertMsg()}
+  $('save').disabled=false;
+};
+function alertMsg(){f.querySelector('#save').textContent='Not saved. Try again'}
+f.cabin.oninput=()=>f.cabin.setCustomValidity('');
+const HEAD=['Cabin','Name','Parentage','Sex','Mobile','Address','Exam','Admitted','Aadhaar','Monthly fee','Status','Withdrawn on','Valid till','Total billed','Total paid','Balance','Fee status'];
+const rows=(L=all)=>L.map(a=>{const v=calc(a);return [a.cabin?+a.cabin:'',a.name,a.parent,a.sex,a.mobile,a.address,a.exam,a.date,a.aadhaar,+a.fee,a.active==='No'?'Withdrawn':waiting(a)?'Waiting':'Active',a.exit,v.till,v.billed,v.paid,v.bal,waiting(a)?'':v.bal>0?'Unpaid':v.left>=0?'Paid':'Not yet due']});
+const pays=()=>all.flatMap(a=>norm(a).payments.map(p=>[a.cabin?+a.cabin:'',a.name,p.on,+p.amt]));
+const enc=new TextEncoder();
+function zip(files){
+  const crc=b=>{let c=-1;for(const x of b){c^=x;for(let i=0;i<8;i++)c=c>>>1^(0xEDB88320&-(c&1))}return ~c>>>0};
+  const le=(...v)=>v.flatMap(([n,l])=>Array.from({length:l},(_,i)=>n>>>8*i&255));
+  const out=[],dir=[];let at=0;
+  for(const [name,text] of files){
+    const n=enc.encode(name),b=enc.encode(text),m=le([20,2],[2048,2],[0,2],[0,2],[33,2],[crc(b),4],[b.length,4],[b.length,4],[n.length,2],[0,2]);
+    const h=new Uint8Array([...le([0x04034b50,4]),...m]);
+    dir.push(new Uint8Array([...le([0x02014b50,4],[20,2]),...m,...le([0,2],[0,2],[0,2],[0,4],[at,4])]),n);
+    out.push(h,n,b);at+=h.length+n.length+b.length}
+  const size=dir.reduce((t,x)=>t+x.length,0);
+  return new Blob([...out,...dir,new Uint8Array(le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[size,4],[at,4],[0,2]))]);
+}
+function xlsx(){
+  const x=v=>String(v??'').replace(/[\x00-\x08\x0B-\x1F]/g,'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+  const sheet=r=>'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+r.map(l=>'<row>'+l.map(v=>typeof v==='number'?'<c><v>'+v+'</v></c>':'<c t="inlineStr"><is><t>'+x(v)+'</t></is></c>').join('')+'</row>').join('')+'</sheetData></worksheet>';
+  const R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',T='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const rel=l=>'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+l.map(([t,h],i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+R+'/'+t+'" Target="'+h+'"/>').join('')+'</Relationships>';
+  return zip([['[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+T+'sheet.main+xml"/>'+[1,2].map(i=>'<Override PartName="/xl/s'+i+'.xml" ContentType="'+T+'worksheet+xml"/>').join('')+'</Types>'],
+    ['_rels/.rels',rel([['officeDocument','xl/workbook.xml']])],
+    ['xl/workbook.xml','<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="'+R+'"><sheets><sheet name="Aspirants" sheetId="1" r:id="rId1"/><sheet name="Payments" sheetId="2" r:id="rId2"/></sheets></workbook>'],
+    ['xl/_rels/workbook.xml.rels',rel([['worksheet','s1.xml'],['worksheet','s2.xml']])],
+    ['xl/s1.xml',sheet([HEAD,...rows()])],['xl/s2.xml',sheet([['Cabin','Name','Paid on','Amount'],...pays()])]]);
+}
+function askPdf(a){
+  $('askt').textContent=a.name+' is registered. Create a PDF copy?';$('ask').hidden=false;
+  $('yes').onclick=()=>{$('ask').hidden=true;give((a.cabin?'cabin-'+a.cabin:'waiting')+'-'+today()+'.pdf',pdf([a]))};
+  $('no').onclick=()=>$('ask').hidden=true;
+}
+function pdf(L=all){
+  const clean=t=>String(t??'').replace(/[^\x20-\x7E]/g,'?').replace(/[\\()]/g,'\\$&');
+  const wrap=(t,n)=>String(t||'-').replace(/\s+/g,' ').trim().match(new RegExp('.{1,'+n+'}(\\s|$)|.{1,'+n+'}','g'))||['-'];
+  const pages=[];let c='',y=0;
+  const text=(x,yy,t,size,bold,col)=>c+=(col||'0.08 0.13 0.2')+' rg BT /'+(bold?'B':'F')+' '+size+' Tf '+x+' '+yy+' Td ('+clean(t)+') Tj ET\n';
+  const rect=(x,yy,w,h,col)=>c+=col+' rg '+x+' '+yy+' '+w+' '+h+' re f\n';
+  const newPage=()=>{if(c)pages.push(c);c='';text(40,810,'Aspirants Enclave Library',16,true);text(40,795,'Registration cards as of '+nice(today()),9,false,'0.4 0.45 0.5');y=780};
+  newPage();
+  const list=[...L].sort((a,b)=>(+a.cabin||999)-(+b.cabin||999));
+  for(const a of list){
+    const v=calc(a),wait=waiting(a),gone=a.active==='No';
+    const F=[['Parentage',a.parent],['Sex',a.sex],['Mobile',a.mobile],['Address',a.address],['Preparing for',a.exam],
+      [wait?'Registered on':'Admitted on',nice(a.date)],['Aadhaar copy',a.aadhaar==='Yes'?'Submitted':'Pending'],['Monthly fee','Rs '+a.fee],
+      ['Total paid','Rs '+v.paid],['Balance',v.bal<0?'Advance Rs '+-v.bal:'Rs '+v.bal],['Fee status',wait?'Not started (waiting)':v.bal>0?'UNPAID':v.left>=0?'Paid':'Not yet due'],
+      ['Payments',v.a.payments.slice(-12).map(p=>nice(p.on)+': Rs '+p.amt).join(',  ')||'None recorded']];
+    if(gone)F.push(['Withdrawn on',nice(a.exit)]);
+    const R=F.map(([k,t])=>[k,wrap(t,72)]),h=34+R.reduce((n,r)=>n+r[1].length*14,0);
+    if(y-h<30)newPage();
+    rect(40,y-h,515,h,'0.6 0.66 0.74');rect(41,y-h+1,513,h-2,'1 1 1');rect(40,y-24,515,24,'0.07 0.13 0.2');
+    text(50,y-17,a.name,12,true,'1 1 1');text(440,y-17,wait?'WAITING':gone?'WITHDRAWN':'Cabin '+a.cabin,11,true,'0.6 0.95 0.9');
+    let yy=y-38;
+    for(const [k,lines] of R){text(50,yy,k,9,false,'0.4 0.45 0.5');for(const l of lines){text(150,yy,l,10,k==='Balance'&&v.bal>0,k==='Balance'&&v.bal>0?'0.75 0.15 0.1':'');yy-=14}}
+    y-=h+12}
+  pages.push(c);
+  const o=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Count '+pages.length+'/Kids['+pages.map((_,i)=>(5+2*i)+' 0 R').join(' ')+']>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold>>'];
+  pages.forEach((pg,i)=>o.push('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F 3 0 R/B 4 0 R>>>>/Contents '+(6+2*i)+' 0 R>>','<</Length '+pg.length+'>>stream\n'+pg+'\nendstream'));
+  let d='%PDF-1.4\n';const at=o.map((b,i)=>{const p=d.length;d+=(i+1)+' 0 obj\n'+b+'\nendobj\n';return p});
+  const x=d.length;d+='xref\n0 '+(o.length+1)+'\n0000000000 65535 f \n'+at.map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+(o.length+1)+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF';
+  return new Blob([d]);
+}
+function listPdf(){
+  const pages=[];let pg=['Aspirants Enclave Library - records as of '+nice(today()),''];
+  const list=[...all].sort((a,b)=>(+a.cabin||999)-(+b.cabin||999)||a.name.localeCompare(b.name));
+  for(const a of list){
+    const block=[],add=t=>block.push(...(t.match(/.{1,85}/g)||['']));
+    rows([a])[0].forEach((v,i)=>add(HEAD[i]+': '+(/^\d{4}-\d\d-\d\d$/.test(v)?nice(v):v??'')));
+    norm(a).payments.forEach(p=>add('  Payment '+nice(p.on)+': Rs '+p.amt));block.push('');
+    if(pg.length+block.length>56&&pg.length>2){pages.push(pg);pg=[]}
+    for(const l of block){if(pg.length>=56){pages.push(pg);pg=[]}pg.push(l)}}
+  pages.push(pg);
+  const o=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Count '+pages.length+'/Kids['+pages.map((_,i)=>(4+2*i)+' 0 R').join(' ')+']>>','<</Type/Font/Subtype/Type1/BaseFont/Courier>>'];
+  pages.forEach((lines,i)=>{const c='BT /F 10 Tf 13 TL 40 800 Td '+lines.map(l=>'('+l.replace(/[^\x20-\x7E]/g,'?').replace(/[\\()]/g,'\\$&')+')Tj T*').join(' ')+' ET';
+    o.push('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F 3 0 R>>>>/Contents '+(5+2*i)+' 0 R>>','<</Length '+c.length+'>>stream\n'+c+'\nendstream')});
+  let d='%PDF-1.4\n';const at=o.map((b,i)=>{const p=d.length;d+=(i+1)+' 0 obj\n'+b+'\nendobj\n';return p});
+  const x=d.length;d+='xref\n0 '+(o.length+1)+'\n0000000000 65535 f \n'+at.map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+(o.length+1)+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF';
+  return new Blob([d]);
+}
+let dl=null;
+async function give(filename,data){
+  try{
+    if(window.claude){if(!dl)throw 0;await dl.save({filename,data});return}
+    const file=new File([data],filename,{type:data.type||'application/octet-stream'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
+    const l=el('a');l.href=URL.createObjectURL(data);l.download=filename;l.click();
+  }catch(e){$('stat').textContent='The file was not downloaded.'}
+}
+$('xl').onclick=()=>give('library-'+today()+'.xlsx',xlsx());
+$('pdf').onclick=()=>give('library-'+today()+'.pdf',pdf());
+$('bk').onclick=()=>give('library-backup-'+today()+'.pdf',listPdf());
+$('bkr').onclick=()=>give('library-restore-'+today()+'.json',new Blob([JSON.stringify({records:all})]));
+$('rs').onchange=async e=>{
+  try{
+    const r=JSON.parse(await e.target.files[0].text()).records;
+    if(!col||!r.every(a=>/^[\w-]+$/.test(a.id)&&a.name&&(a.cabin||waiting(a)||a.active==='No')&&a.date))throw 0;
+    for(const {id,...d} of r)await col.doc(id).set(d);
+    $('stat').textContent=r.length+' records restored.';
+  }catch(x){$('stat').textContent='Restore failed. Choose a backup file made by this register.'}
+  e.target.value='';
+};
+function localStore(){
+  const K='ae-register';let data={},cb;
+  try{data=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+  const emit=()=>cb({docs:Object.entries(data).map(([id,d])=>({id,data:()=>d}))});
+  const commit=async next=>{localStorage.setItem(K,JSON.stringify(next));data=next;emit()};
+  return {onSnapshot:f=>{cb=f;emit()},doc:id=>({set:d=>commit({...data,[id]:d}),delete:()=>{const n={...data};delete n[id];return commit(n)}})};
+}
+(async()=>{
+  const none=()=>$('stat').textContent='Saving is unavailable here. Open this page while signed in to Claude.';
+  const c=window.claude;
+  if(c){
+    c.use('downloads').then(d=>dl=d);
+    const [db,user]=await Promise.all([c.use('db'),c.use('user')]);
+    if(!db||!user)return none();
+    col=db.collection('data/users/'+await user.id());
+  }else col=localStore();
+  col.onSnapshot(s=>{all=s.docs.map(x=>({...x.data(),id:x.id}));$('add').disabled=false;draw()},
+    ()=>$('stat').textContent='Could not load the register. Reopen the page.');
+})();
+$('st').oninput=()=>$('st').setCustomValidity('');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+</script>
