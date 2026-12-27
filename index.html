@@ -53,24 +53,37 @@ fieldset{margin:1rem 0 0;padding:0 .8rem .8rem;min-width:0}legend{color:var(--ac
 nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:grid;grid-template-columns:repeat(5,1fr);background:#0e1a2a;border-top:1px solid var(--line);padding:.3rem .3rem calc(.3rem + env(safe-area-inset-bottom,0px))}
 nav button{display:flex;flex-direction:column;align-items:center;border:0;background:none;font-size:.68rem;padding:.2rem}
 @media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.act,.act button,.act button:nth-child(n+4){grid-column:auto}.act{grid-template-columns:repeat(5,1fr)}}
+#stat:empty{display:none}
+header{margin-bottom:.6rem}h2{margin:.8rem 0 .4rem}
+.stats button{background:var(--card);color:var(--c);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:auto 1fr auto;column-gap:.6rem;align-items:center;text-align:left;padding:.55rem .7rem}
+.stats i{font-style:normal;font-size:1.4rem;color:var(--mute)}
+.money{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.55rem .9rem}.money b{color:#f2c96d;font-size:1.6rem}
+.money button{width:auto;display:flex;gap:.35rem;align-items:center;border-radius:999px;background:#0e1a2a;color:#f2c96d;border:1px solid #f2c96d66;padding:.3rem .8rem}
+.act,.act button,.act button:nth-child(n+4){grid-column:auto}.act{grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;margin-top:.6rem}
+.act #add{border:1.5px solid #2dd4bf;box-shadow:0 0 0 1px #f2c96d88,0 0 12px #2dd4bf44}
+.legend.three,.legend.two-l{display:grid;grid-template-columns:repeat(3,1fr);margin:.3rem 0}.legend.two-l{grid-template-columns:1fr 2fr;margin-bottom:.5rem}
+nav button{border-radius:14px}nav button.on{background:#2dd4bf22;color:#2dd4bf;box-shadow:0 0 0 1px #f2c96d77,0 0 14px #2dd4bf55}
 </style>
 <main>
-<header><span class="logo"><svg aria-hidden="true"><path d="M4 5a3 3 0 0 1 3-2h13v15H7a3 3 0 0 0-3 3zM4 21V5"/></svg></span><div><h1>Aspirants Enclave Library</h1><p>Dashboard · <span id="now"></span></p><p id="stat" role="status">Loading your register…</p></div><button type="button" id="gear" aria-label="Backup and export"><svg aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg></button></header>
+<header><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;fill:#f2c96d;stroke:none"><path d="M2 5c3.5-1.5 6.500-1 9 1v14c-2.500-1.700-5.500-2-9-1zM22 5c-3.500-1.500-6.500-1-9 1v14c2.500-1.700 5.500-2 9-1z"/></svg></span><div><h1>Aspirants Enclave Library</h1><p>Dashboard · <span id="now"></span></p><p id="stat" role="status">Loading your register…</p></div><button type="button" id="gear" aria-label="Owner lock"><svg aria-hidden="true" style="color:#f2c96d"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button></header>
 <div id="home">
+<article id="vault" hidden>
+<div id="gate"><strong id="gt"></strong><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN" aria-label="PIN" autocomplete="off"><input id="word" placeholder="Recovery word" aria-label="Recovery word" autocomplete="off"><p id="gm" role="status"></p><div class="row"><button type="button" id="gok">OK</button><button type="button" class="q" id="forgot">Forgot PIN</button></div></div>
+<div id="private" hidden><p>Total outstanding fees</p><strong id="owed" style="font-size:1.6rem;color:#f2c96d"></strong><p id="month"></p><div class="row"><button type="button" class="q" id="chpin">Change PIN</button><button type="button" id="lock">Lock</button></div></div>
+</article>
 <article id="ask" hidden><strong id="askt" role="status"></strong><div class="row"><button id="yes">Yes, create PDF</button><button class="q" id="no">No</button></div></article>
-<div class="stats"><div style="--c:#2dd4bf"><svg aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M3 20c0-4 3-6 6-6s6 2 6 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14c2 1 3 3 3 6"/></svg><b id="s1">–</b><span>Active aspirants</span></div><div style="--c:#7cb8f0"><svg aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2"/></svg><b id="s2">–</b><span>Waiting list</span></div><div style="--c:#f8877a"><svg aria-hidden="true"><path d="M7 4h11M7 9h11M7 4h3c6 0 6 10 0 10H7l8 7"/></svg><b id="s3">–</b><span>Unpaid fees</span></div><div style="--c:#f5c265"><svg aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"/></svg><b id="s4">–</b><span>Expiring soon</span></div></div>
-<div class="money"><span>Total outstanding fees</span><b id="owed">–</b></div>
-<h2>Quick actions</h2>
-<div class="act"><button id="add" disabled><svg aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add aspirant</button><button type="button" id="wl"><svg aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2"/></svg><span id="wlt">Waiting list</span></button><button type="button" id="bell"><svg aria-hidden="true"><path d="M7 4h11M7 9h11M7 4h3c6 0 6 10 0 10H7l8 7"/></svg><span id="bellt">Fee reminders</span></button><button type="button" id="manage"><svg aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M3 20c0-4 3-6 6-6s6 2 6 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14c2 1 3 3 3 6"/></svg>Manage aspirants</button><button type="button" id="vac"><svg aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Vacant cabins</button></div>
+<div class="stats"><button type="button" style="--c:#2dd4bf"><svg aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M3 20c0-4 3-6 6-6s6 2 6 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14c2 1 3 3 3 6"/></svg><b id="s1">–</b><i aria-hidden="true">›</i><span>Active aspirants</span></button><button type="button" style="--c:#7cb8f0"><svg aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2"/></svg><b id="s2">–</b><i aria-hidden="true">›</i><span>Waiting list</span></button><button type="button" style="--c:#f8877a"><svg aria-hidden="true"><path d="M7 4h11M7 9h11M7 4h3c6 0 6 10 0 10H7l8 7"/></svg><b id="s3">–</b><i aria-hidden="true">›</i><span>Unpaid fees</span></button><button type="button" style="--c:#f5c265"><svg aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"/></svg><b id="s4">–</b><i aria-hidden="true">›</i><span>Expiring soon</span></button></div>
+<div class="act"><button id="add" disabled><svg aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add aspirant</button><button type="button" id="bell"><svg aria-hidden="true"><path d="M7 4h11M7 9h11M7 4h3c6 0 6 10 0 10H7l8 7"/></svg><span id="bellt">Fee reminders</span></button><button type="button" id="manage"><svg aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M3 20c0-4 3-6 6-6s6 2 6 6M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14c2 1 3 3 3 6"/></svg>Manage aspirants</button></div>
 <article id="alerts" hidden></article>
 <h2 id="cab">Cabins</h2>
 <div class="row"><input id="cq" type="number" placeholder="Cabin no." aria-label="Find cabin"><select id="cf" aria-label="Filter cabins"><option value="">All cabins</option><option value="vac">Vacant</option><option value="taken">Occupied</option><option value="owes">Unpaid dues</option><option value="slot">Waiting slots</option></select></div>
-<div class="legend"><span><i style="background:#f2d566"></i>Vacant</span><span><i style="background:#9fdc9a"></i>Occupied</span><span><i style="background:#a9d3ef"></i>Waiting slot</span><span><i style="border:2px solid #2f6bff"></i>Assigned in queue</span><span><i style="background:#d32f2f"></i>Red corner: dues</span></div>
+<div class="legend three"><span><i style="background:#f2d566"></i>Vacant</span><span><i style="background:#9fdc9a"></i>Occupied</span><span><i style="background:#a9d3ef"></i>Waiting slot</span></div>
+<div class="legend two-l"><span><i style="border:2px solid #2f6bff"></i>Assigned in queue</span><span><i style="background:#d32f2f"></i>Red corner: dues</span></div>
 <div id="map"></div>
 <p id="free" role="status" class="legend"></p>
 <h2 id="wait">Waiting list</h2>
 <article id="next"></article>
-<h2>Expiring within 5 days</h2>
+<h2 id="soon">Expiring within 5 days</h2>
 <article id="exp"></article>
 <h2 id="people">Aspirants</h2>
 <div class="row"><input id="find" placeholder="Search by name or cabin number" aria-label="Search"></div>
@@ -82,7 +95,7 @@ nav button{display:flex;flex-direction:column;align-items:center;border:0;backgr
 <div class="row"><button class="q" id="bkr">Download restore file</button></div>
 <label>Restore from a backup file (matching records are overwritten, others are kept)<input type="file" id="rs" accept=".json"></label>
 </fieldset>
-<nav aria-label="Main"><button type="button" data-go="top"><svg aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</button><button type="button" data-go="cab"><svg aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Cabins</button><button type="button" data-go="add"><svg aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button><button type="button" data-go="wait"><svg aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2"/></svg>Waiting</button><button type="button" data-go="bell"><svg aria-hidden="true"><path d="M7 4h11M7 9h11M7 4h3c6 0 6 10 0 10H7l8 7"/></svg>Fees</button></nav>
+<nav aria-label="Main"><button type="button" data-go="top" class="on"><svg aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</button><button type="button" data-go="cab"><svg aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Cabins</button><button type="button" data-go="add"><svg aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button><button type="button" data-go="wait"><svg aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 2"/></svg>Waiting</button><button type="button" data-go="bell"><svg aria-hidden="true"><path d="M7 4h11M7 9h11M7 4h3c6 0 6 10 0 10H7l8 7"/></svg>Fees</button></nav>
 </div>
 <form id="f" hidden>
 <fieldset><legend>Aspirant</legend>
@@ -108,6 +121,7 @@ nav button{display:flex;flex-direction:column;align-items:center;border:0;backgr
 <label>Expiry date (30-day cycle, automatic)<input type="date" id="upto" readonly></label>
 <label>Payment status<select id="status"><option>Unpaid</option><option>Paid</option></select></label>
 <label>Amount paid now (₹)<input type="number" name="paid" min="0"></label>
+<label>Receipt no.<input name="rc" id="rc" autocomplete="off"></label>
 </fieldset>
 <div class="row"><button type="button" class="q" id="cancel">Cancel</button><button id="save">Save aspirant</button></div>
 </form>
@@ -142,17 +156,13 @@ function show(form){f.hidden=!form;$('home').hidden=form;scrollTo(0,0)}
 function draw(){
   const q=$('find').value.toLowerCase(),L=$('list');L.textContent='';
   const Q=queue(),gonec=all.filter(a=>a.active==='No').length,act=all.filter(a=>a.active!=='No'&&!waiting(a)),due=act.filter(a=>calc(a).bal>0).length,soon=act.filter(a=>{const n=calc(a).left;return n>=0&&n<=5}).length,owed=all.reduce((t,a)=>t+Math.max(0,calc(a).bal),0);
-  $('stat').textContent='Records loaded';$('s1').textContent=act.length;$('s2').textContent=Q.length;$('s4').textContent=soon;$('owed').textContent='₹'+owed.toLocaleString('en-IN');
+  $('stat').textContent='';$('s1').textContent=act.length;$('s2').textContent=Q.length;$('s4').textContent=soon;owedNow=owed;paintOwed();
   const X=$('exp');X.textContent='';const ex=act.filter(a=>{const n=calc(a).left;return n>=0&&n<=5});
   if(!ex.length)X.append(el('p','None right now.'));
   for(const a of ex)X.append(el('p',a.name+', cabin '+a.cabin+': valid till '+nice(calc(a).till)));
   const taken=new Map(act.map(a=>[Number(a.cabin),a.name])),M=$('map');M.textContent='';
   const A=$('alerts'),late=all.map(calc).filter(v=>v.bal>0);A.textContent='';A.hidden=!bellOpen;
   $('bellt').textContent='Fee reminders ('+late.length+')';$('s3').textContent=late.length;
-  $('wlt').textContent='Waiting list ('+Q.length+')';
-  $('wl').onclick=()=>{const v=$('view');v.value=v.value==='Waiting'?'Active':'Waiting';$('find').value='';draw();
-    if(v.value==='Waiting'){if(!Q.length)$('list').append(el('p','No one is waiting.'));$('list').scrollIntoView()}};
-  $('bell').onclick=()=>{bellOpen=!bellOpen;draw();if(bellOpen)$('alerts').scrollIntoView()};
   A.append(el('strong',late.length?'Unpaid after 10 days: '+late.length:'No unpaid fees right now.'));
   for(const v of late){
     const a=v.a,p=el('p',a.name+(a.cabin?', cabin '+a.cabin:'')+', ₹'+v.bal+' due. ');
@@ -206,7 +216,10 @@ function draw(){
     if(waiting(a))c.append(el('p','Billing starts when a cabin is assigned. Paid so far ₹'+v.paid+(v.bal>0?', earlier dues ₹'+v.bal:'')));
     else c.append(el('strong',(v.bal>0?'🔴 Fee status: Unpaid':n>=0?'🟢 Fee status: Paid':'🟡 Fee due by '+nice(v.by))+', balance: '+money(v.bal),v.bal>0?'no':n>=0?'ok':''),el('p',status+(v.bal>0&&v.cycles?'. Unpaid 30-day cycles: '+v.cycles:'')+'. Total billed ₹'+v.billed+', paid ₹'+v.paid));
     const h=el('details');h.append(el('summary','Payment history ('+v.a.payments.length+')'));
-    v.a.payments.forEach(p=>h.append(el('p',nice(p.on)+': ₹'+p.amt)));c.append(h);
+    v.a.payments.forEach((p,i)=>{const line=el('p',nice(p.on)+': ₹'+p.amt+(p.rc?' · Receipt no. '+p.rc:''));h.append(line);
+      if(p.rc)return;const w=el('div','','row'),t=el('input'),b=el('button','Add receipt no.','q');b.type='button';t.placeholder='Receipt no.';t.setAttribute('aria-label','Receipt number');
+      b.onclick=()=>{const rc=t.value.trim();if(!rc)return;if(dupe(rc)){b.textContent='Already used. Tap again';return}
+        openH=a.id;save({...v.a,payments:v.a.payments.map((q,k)=>k===i?{...q,rc}:q)})};w.append(t,b);h.append(w)});h.open=openH===a.id;c.append(h);
     const gone=a.active==='No';
     if(gone)c.className='';
     const now=gone?'No':waiting(a)?'Wait':'Yes',lab=el('label',gone?'Status (withdrawn on '+nice(a.exit)+')':'Status'),sel=el('select');
@@ -215,7 +228,10 @@ function draw(){
     const r=el('div','','row');r.style.flexWrap='wrap';
     const btn=(t,fn,cl)=>{const b=el('button',t,cl);b.onclick=fn;r.append(b)};
     const amt=el('input');amt.type='number';amt.min=1;amt.value=v.bal>0?v.bal:rate(a,today());amt.setAttribute('aria-label','Payment amount');r.append(amt);
-    btn('Record payment',()=>{const x=+amt.value;if(!(x>0))return;save({...v.a,payments:[...v.a.payments,{on:today(),amt:x}]})});
+    const no=el('input');no.placeholder='Receipt no.';no.setAttribute('aria-label','Receipt number');c.append(no);
+    btn('Record payment',()=>{const x=+amt.value,rc=no.value.trim();if(!(x>0))return;
+      if(dupe(rc)){no.setAttribute('style','border-color:#f8877a');if(!no.nextSibling||no.nextSibling.id!=='dup'){const m=el('p','Receipt no. already used. Tap Record payment again to keep it.','no');m.id='dup';no.after(m)}return}
+      save({...v.a,payments:[...v.a.payments,{on:today(),amt:x,...(rc?{rc}:{})}]})});
     if(v.a.payments.length)btn(arm==='u'+a.id?'Confirm undo':'Undo last payment',()=>{
       if(arm!=='u'+a.id){arm='u'+a.id;draw();return}
       arm=null;save({...v.a,payments:v.a.payments.slice(0,-1)})},'q');
@@ -244,9 +260,41 @@ $('cq').oninput=$('cf').onchange=paint;
 $('now').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 const go=i=>$(i).scrollIntoView();
 $('gear').onclick=()=>go('set');$('manage').onclick=()=>go('people');
-$('vac').onclick=()=>{$('cf').value='vac';$('cq').value='';paint();go('cab')};
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.go;
+  if(g!=='add')for(const x of b.parentNode.children)x.classList.toggle('on',x===b);
   if(g==='top')scrollTo(0,0);else if(g==='add'||g==='bell'){if(g==='add'||!bellOpen)$(g).click();else go('alerts')}else go(g)};
+let owedNow=0,openH='',warned='',open_=false,mode='',idle=0,picking=false;
+function dupe(rc){const k=rc.toLowerCase();if(!k||warned===k)return false;
+  if(!all.some(a=>(a.payments||[]).some(p=>String(p.rc||'').toLowerCase()===k)))return false;warned=k;return true}
+let mem=null;
+const key=()=>{try{return JSON.parse(localStorage.getItem('ae-owner'))||mem}catch(e){return mem}};
+const keep=k=>{mem=k;try{localStorage.setItem('ae-owner',JSON.stringify(k))}catch(e){}};
+function paintOwed(){if(!open_){$('owed').textContent=$('month').textContent='';return}
+  $('owed').textContent='₹'+owedNow.toLocaleString('en-IN');
+  const m=today().slice(0,7),P=all.flatMap(a=>a.payments||[]).filter(p=>String(p.on).startsWith(m));
+  $('month').textContent='Collected this month: ₹'+P.reduce((t,p)=>t+ +p.amt,0).toLocaleString('en-IN')+' ('+P.length+' payments)'}
+function gate(m){mode=m;open_=false;paintOwed();$('gate').hidden=false;$('private').hidden=box.hidden=true;$('pin').value=$('word').value=$('gm').textContent='';
+  $('gt').textContent=m==='new'?'Set a PIN and a recovery word':m==='forgot'?'Enter your recovery word and a new PIN':'Enter PIN';
+  $('word').hidden=m==='';$('forgot').hidden=m!=='';}
+function unlock(){open_=true;$('gate').hidden=true;$('private').hidden=box.hidden=false;paintOwed();touch()}
+function lock(){clearTimeout(idle);gate(key()?'':'new');$('vault').hidden=true}
+function touch(){clearTimeout(idle);if(open_)idle=setTimeout(lock,60000)}
+const box=$('set').parentNode;$('vault').append(box);box.hidden=true;
+$('gear').onclick=()=>{if($('vault').hidden){gate(key()?'':'new');$('vault').hidden=false;go('vault')}else lock()};
+$('gok').onclick=()=>{const pin=$('pin').value,w=$('word').value.trim().toLowerCase(),k=key();
+  if(mode===''){if(k&&pin===k.p)unlock();else $('gm').textContent='Wrong PIN';return}
+  if(!/^\d{4}$/.test(pin)||w.length<3){$('gm').textContent='Use 4 digits and a word of 3 letters or more';return}
+  if(mode==='forgot'&&w!==k.w){$('gm').textContent='Wrong recovery word';return}
+  keep({p:pin,w});unlock()};
+$('forgot').onclick=()=>gate('forgot');$('chpin').onclick=()=>gate('new');$('lock').onclick=lock;
+$('vault').addEventListener('pointerdown',touch);$('vault').addEventListener('input',touch);
+$('rs').addEventListener('click',()=>{picking=true});$('rs').addEventListener('change',()=>{picking=false});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(picking)picking=false;else lock()}});
+const openView=v=>{$('view').value=v;$('find').value='';draw();go('people')};
+const cards=document.querySelectorAll('.stats button');
+cards[0].onclick=()=>openView('Active');cards[1].onclick=()=>openView('Waiting');
+cards[2].onclick=()=>{bellOpen=true;draw();go('alerts')};
+$('bell').onclick=()=>{bellOpen=!bellOpen;draw();if(bellOpen)go('alerts')};cards[3].onclick=()=>go('soon');
 function save(a){const {id,...d}=a;col.doc(id).set(d).catch(fail)}
 $('find').oninput=$('view').onchange=draw;
 $('st').onchange=()=>{f.cabin.disabled=$('st').value==='Wait';if(f.cabin.disabled)f.cabin.value='';f.cabin.setCustomValidity('')};
@@ -278,8 +326,9 @@ f.onsubmit=async e=>{
     if(Q.length&&!held&&Q[0].id!==id)return stop('Others are waiting. Choose Waiting and assign cabins in queue order')}
   if(wait&&!was&&Q.length>=51)return stop('All waiting slots, 60 to 110, are full');
   d.cabin=d.cabin?String(Number(d.cabin)):'';
-  const old=edit?norm(edit):{},pay=+d.paid||0;delete d.paid;
-  Object.assign(d,{payments:[...(old.payments||[]),...(pay>0?[{on:today(),amt:pay}]:[])],open:old.open||0});
+  const old=edit?norm(edit):{},pay=+d.paid||0,rc=(d.rc||'').trim();delete d.paid;delete d.rc;
+  if(pay>0&&dupe(rc)){$('rc').setCustomValidity('This receipt no. is already used. Tap Save again to keep it.');$('rc').reportValidity();return}
+  Object.assign(d,{payments:[...(old.payments||[]),...(pay>0?[{on:today(),amt:pay,...(rc?{rc}:{})}]:[])],open:old.open||0});
   if(old.rates||(edit&&+old.fee!==+d.fee))d.rates=[...(old.rates||[['0000-00-00',+old.fee]]),...(+old.fee!==+d.fee?[[today(),+d.fee]]:[])];
   d.since=edit&&+edit.open?edit.since:d.date;
   d.active=st;d.queued=wait?(was?edit.queued:Date.now()):old.queued||0;
@@ -295,7 +344,7 @@ function alertMsg(){f.querySelector('#save').textContent='Not saved. Try again'}
 f.cabin.oninput=()=>f.cabin.setCustomValidity('');
 const HEAD=['Cabin','Name','Parentage','Sex','Mobile','Address','Exam','Admitted','Aadhaar','Monthly fee','Status','Withdrawn on','Valid till','Total billed','Total paid','Balance','Fee status'];
 const rows=(L=all)=>L.map(a=>{const v=calc(a);return [a.cabin?+a.cabin:'',a.name,a.parent,a.sex,a.mobile,a.address,a.exam,a.date,a.aadhaar,+a.fee,a.active==='No'?'Withdrawn':waiting(a)?'Waiting':'Active',a.exit,v.till,v.billed,v.paid,v.bal,waiting(a)?'':v.bal>0?'Unpaid':v.left>=0?'Paid':'Not yet due']});
-const pays=()=>all.flatMap(a=>norm(a).payments.map(p=>[a.cabin?+a.cabin:'',a.name,p.on,+p.amt]));
+const pays=()=>all.flatMap(a=>norm(a).payments.map(p=>[a.cabin?+a.cabin:'',a.name,p.on,+p.amt,p.rc||'']));
 const enc=new TextEncoder();
 function zip(files){
   const crc=b=>{let c=-1;for(const x of b){c^=x;for(let i=0;i<8;i++)c=c>>>1^(0xEDB88320&-(c&1))}return ~c>>>0};
@@ -318,7 +367,7 @@ function xlsx(){
     ['_rels/.rels',rel([['officeDocument','xl/workbook.xml']])],
     ['xl/workbook.xml','<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="'+R+'"><sheets><sheet name="Aspirants" sheetId="1" r:id="rId1"/><sheet name="Payments" sheetId="2" r:id="rId2"/></sheets></workbook>'],
     ['xl/_rels/workbook.xml.rels',rel([['worksheet','s1.xml'],['worksheet','s2.xml']])],
-    ['xl/s1.xml',sheet([HEAD,...rows()])],['xl/s2.xml',sheet([['Cabin','Name','Paid on','Amount'],...pays()])]]);
+    ['xl/s1.xml',sheet([HEAD,...rows()])],['xl/s2.xml',sheet([['Cabin','Name','Paid on','Amount','Receipt no.'],...pays()])]]);
 }
 function askPdf(a){
   $('askt').textContent=a.name+' is registered. Create a PDF copy?';$('ask').hidden=false;
@@ -339,7 +388,7 @@ function pdf(L=all){
     const F=[['Parentage',a.parent],['Sex',a.sex],['Mobile',a.mobile],['Address',a.address],['Preparing for',a.exam],
       [wait?'Registered on':'Admitted on',nice(a.date)],['Aadhaar copy',a.aadhaar==='Yes'?'Submitted':'Pending'],['Monthly fee','Rs '+a.fee],
       ['Total paid','Rs '+v.paid],['Balance',v.bal<0?'Advance Rs '+-v.bal:'Rs '+v.bal],['Fee status',wait?'Not started (waiting)':v.bal>0?'UNPAID':v.left>=0?'Paid':'Not yet due'],
-      ['Payments',v.a.payments.slice(-12).map(p=>nice(p.on)+': Rs '+p.amt).join(',  ')||'None recorded']];
+      ['Payments',v.a.payments.slice(-12).map(p=>nice(p.on)+': Rs '+p.amt+(p.rc?' (Receipt '+p.rc+')':'')).join(',  ')||'None recorded']];
     if(gone)F.push(['Withdrawn on',nice(a.exit)]);
     const R=F.map(([k,t])=>[k,wrap(t,72)]),h=34+R.reduce((n,r)=>n+r[1].length*14,0);
     if(y-h<30)newPage();
@@ -361,7 +410,7 @@ function listPdf(){
   for(const a of list){
     const block=[],add=t=>block.push(...(t.match(/.{1,85}/g)||['']));
     rows([a])[0].forEach((v,i)=>add(HEAD[i]+': '+(/^\d{4}-\d\d-\d\d$/.test(v)?nice(v):v??'')));
-    norm(a).payments.forEach(p=>add('  Payment '+nice(p.on)+': Rs '+p.amt));block.push('');
+    norm(a).payments.forEach(p=>add('  Payment '+nice(p.on)+': Rs '+p.amt+(p.rc?', Receipt no. '+p.rc:'')));block.push('');
     if(pg.length+block.length>56&&pg.length>2){pages.push(pg);pg=[]}
     for(const l of block){if(pg.length>=56){pages.push(pg);pg=[]}pg.push(l)}}
   pages.push(pg);
